@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Twitter Video Downloader",
+  "version": "1.0",
+
+  "background": {
+    "service_worker": "src/background.js"
+  },
+
+  "permissions": ["downloads", "webRequest"],
+
+  "host_permissions": ["https://x.com/*", "https://video.twimg.com/*"],
+
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["src/content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-hook.js"],
+      "matches": ["https://x.com/*"]
+    }
+  ]
+}
